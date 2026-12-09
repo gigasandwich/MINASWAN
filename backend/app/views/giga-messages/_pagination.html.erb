@@ -1,7 +1,7 @@
 <%# locals: page (integer), pages (integer) %>
 <nav class="pagination" aria-label="pagination">
   <% if page > 1 %>
-    <%= link_to messages_path(page: page - 1), class: "pill" do %>
+    <%= link_to messages_path(page: page - 1), class: "pill", data: { turbo_action: "advance" } do %>
       <%= icon("chevron-left") %> prev
     <% end %>
   <% else %>
@@ -11,7 +11,7 @@
   <span class="page-info">page <%= page %> / <%= pages %></span>
 
   <% if page < pages %>
-    <%= link_to messages_path(page: page + 1), class: "pill is-active" do %>
+    <%= link_to messages_path(page: page + 1), class: "pill is-active", data: { turbo_action: "advance" } do %>
       next <%= icon("chevron-right") %>
     <% end %>
   <% else %>

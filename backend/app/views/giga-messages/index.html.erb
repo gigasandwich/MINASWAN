@@ -18,15 +18,9 @@
 
 <button type="button" class="banner"><%= icon("arrow-up") %> 3 new notes — click to show</button>
 
-<% if @messages.empty? %>
-  <p class="empty">no notes yet, be the first to say something nice.</p>
-<% else %>
-  <section class="grid" aria-label="notes">
-    <%= render partial: "giga-messages/message_card", collection: @messages, as: :message %>
-  </section>
+<%= turbo_frame_tag "notes", src: messages_path(page: params[:page]) do %>
+  <%= render "giga-messages/skeleton", initial: true %>
 <% end %>
-
-<%= render "giga-messages/pagination", page: @page, pages: @pages %>
 
 <a class="fab" href="#new-note" title="new note" aria-label="new note"><%= icon("plus") %></a>
 

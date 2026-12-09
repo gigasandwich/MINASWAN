@@ -1,0 +1,15 @@
+<%= turbo_frame_tag "notes" do %>
+  <%= render "giga-messages/skeleton" %>
+
+  <div class="notes-content">
+    <% if @messages.empty? %>
+      <p class="empty">no notes yet, be the first to say something nice.</p>
+    <% else %>
+      <section class="grid" aria-label="notes">
+        <%= render partial: "giga-messages/message_card", collection: @messages, as: :message %>
+      </section>
+    <% end %>
+
+    <%= render "giga-messages/pagination", page: @page, pages: @pages %>
+  </div>
+<% end %>
