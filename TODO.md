@@ -1,0 +1,3 @@
+- [ ] Limit by IP
+- [ ] On "new message", notify clients
+- [ ] Model niceness check
