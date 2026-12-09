@@ -2,6 +2,7 @@ class MessagesController < ApplicationController
   PER_PAGE = 20
 
   def index
+    @message = Message.new(kind: "thanks", to: "Matz")
     return render("giga-messages/index") unless turbo_frame_request?
 
     total = Message.count
@@ -14,5 +15,21 @@ class MessagesController < ApplicationController
 
     @messages = MessageDto.wrap(rows)
     render "giga-messages/notes"
+  end
+
+  def create
+    @message = Message.new(message_params)
+
+    if @message.save
+      redirect_to messages_path, status: :see_other
+    else
+      render "giga-messages/index", status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def message_params
+    params.expect(message: [:kind, :to, :from, :text])
   end
 end

@@ -23,39 +23,39 @@
 
 <a class="fab" href="#new-note" title="new note" aria-label="new note"><%= icon("plus") %></a>
 
-<form class="panel" id="new-note">
+<%= form_with model: @message, url: messages_path, class: "panel", id: "new-note" do |f| %>
   <h2 class="prompt-title"><span class="prompt">$</span> new note</h2>
 
   <div class="field-row">
     <label class="field">
       <span class="field-label">&gt; from (optional)</span>
-      <input type="text" name="from" placeholder="anonymous" maxlength="40">
+      <%= f.text_field :from, placeholder: "anonymous", maxlength: 30 %>
     </label>
     <label class="field">
       <span class="field-label">&gt; to</span>
-      <input type="text" name="to" value="Matz" maxlength="60">
+      <%= f.text_field :to, maxlength: 40 %>
     </label>
   </div>
 
   <fieldset class="field field-chips">
     <legend class="field-label">&gt; type</legend>
     <div class="chips">
-      <%= render "giga-messages/type_chip", kind: :thanks, label: "thanks", checked: true %>
-      <%= render "giga-messages/type_chip", kind: :shoutout, label: "shoutout" %>
-      <%= render "giga-messages/type_chip", kind: :encouragement, label: "encouragement" %>
-      <%= render "giga-messages/type_chip", kind: :advice, label: "advice" %>
-      <%= render "giga-messages/type_chip", kind: :to_matz, label: "to matz" %>
+      <%= render "giga-messages/type_chip", f: f, kind: :thanks, label: "thanks" %>
+      <%= render "giga-messages/type_chip", f: f, kind: :shoutout, label: "shoutout" %>
+      <%= render "giga-messages/type_chip", f: f, kind: :encouragement, label: "encouragement" %>
+      <%= render "giga-messages/type_chip", f: f, kind: :advice, label: "advice" %>
+      <%= render "giga-messages/type_chip", f: f, kind: :to_matz, label: "to matz" %>
     </div>
   </fieldset>
 
   <label class="field">
     <span class="field-label">&gt; message</span>
-    <textarea name="text" rows="2" maxlength="500">Thank you for making programmers happy.</textarea>
+    <%= f.text_area :text, rows: 3, maxlength: 500, required: true %>
   </label>
 
   <div class="form-actions">
     <span class="kind-check"><%= icon("check") %> looks kind</span>
-    <span class="counter">39/500</span>
-    <button type="submit" class="btn">send</button>
+    <span class="counter">0/500</span>
+    <%= f.button "send", class: "btn" %>
   </div>
-</form>
+<% end %>

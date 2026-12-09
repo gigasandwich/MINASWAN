@@ -1,5 +1,4 @@
-<% checked = local_assigns.fetch(:checked, false) %>
 <label class="chip">
-  <input type="radio" name="kind" value="<%= kind %>" <%= "checked" if checked %>>
+  <%= f.radio_button :kind, kind %>
   <span><%= kind_icon(kind) %> <%= label %></span>
 </label>
