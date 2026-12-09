@@ -1,10 +1,354 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * MINASWAN: a terminal-flavoured dark theme, hand-written, no framework.
+ * Propshaft serves this file as is. Order: tokens, base, header, form,
+ * filters, cards, pagination, footer, small screens.
  */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #1a1a1a;
+  --fg: #e6e6e6;
+  --muted: #8a8a8a;
+  --accent: #5aa9ff;
+  --ok: #3fd35b;
+  --line: #3a3a3a;
+  --line-strong: #4a4a4a;
+  --radius: 12px;
+  --font: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+.page {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: center;
+}
+
+.brand-gem { font-size: 26px; line-height: 1; color: var(--accent); }
+
+.brand-name {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.note-count { color: var(--muted); white-space: nowrap; padding-top: 6px; }
+.note-count .fa-circle { font-size: 8px; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- New note panel (compact, below the list) ---------- */
+.panel {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px 18px 16px;
+  margin-top: 32px;
+}
+
+.prompt-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.prompt { margin-right: 6px; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+}
+
+.field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.field-label {
+  flex: none;
+  padding: 0;
+  color: var(--muted);
+}
+
+.field input[type="text"],
+.field textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--line-strong);
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+}
+
+.field input::placeholder { color: var(--muted); }
+
+.field input:focus,
+.field textarea:focus { border-bottom-color: var(--accent); }
+
+.field-chips { align-items: center; flex-wrap: wrap; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip { cursor: pointer; }
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.chip input:checked + span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.kind-check { color: var(--ok); }
+.kind-check .fa-check { margin-right: 4px; }
+.counter { color: var(--muted); font-size: 14px; }
+
+.btn {
+  margin-left: auto;
+  padding: 6px 28px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+.btn:hover { background: rgba(90, 169, 255, 0.12); }
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 18px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.pill:hover { border-color: var(--muted); }
+
+.pill.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill.search {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.pill.search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+select.pill { appearance: auto; background: var(--bg); }
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 18px;
+  background: transparent;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+  border-radius: 6px;
+}
+
+.banner:hover { background: rgba(63, 211, 91, 0.1); }
+
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  padding: 16px 20px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 4px;
+}
+
+.card-to {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.card-text {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.link {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Pagination and footer ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.page-info { color: var(--muted); }
+
+.site-footer .fa-heart { margin: 0 4px; color: var(--accent); }
+
+.site-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Floating "new note" button ---------- */
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 50%;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.fab:hover { transform: scale(1.08); }
+.fab:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .page { padding: 20px 16px 32px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .field-chips { align-items: flex-start; }
+  .site-header { flex-direction: column; gap: 6px; }
+  .note-count { padding-top: 0; }
+}

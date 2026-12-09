@@ -1,0 +1,6 @@
+<%# locals: page (integer), pages (integer) %>
+<nav class="pagination" aria-label="pagination">
+  <button type="button" class="pill"><%= icon("chevron-left") %> prev</button>
+  <span class="page-info">page <%= page %> / <%= pages %></span>
+  <button type="button" class="pill is-active">next <%= icon("chevron-right") %></button>
+</nav>

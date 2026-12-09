@@ -1,0 +1,79 @@
+<%# Static UI for now. The cards and the form get real data in the next chapters. %>
+<div class="filters">
+  <%= render "giga-messages/filter_pill", label: "all", active: true %>
+  <%= render "giga-messages/filter_pill", label: kind_icon(:thanks), title: "thanks" %>
+  <%= render "giga-messages/filter_pill", label: kind_icon(:shoutout), title: "shoutout" %>
+  <%= render "giga-messages/filter_pill", label: kind_icon(:encouragement), title: "encouragement" %>
+  <%= render "giga-messages/filter_pill", label: kind_icon(:advice), title: "advice" %>
+  <%= render "giga-messages/filter_pill", label: kind_icon(:to_matz), title: "to matz" %>
+  <label class="pill search">
+    <%= icon("magnifying-glass") %>
+    <input type="search" name="q" placeholder="search">
+  </label>
+  <select class="pill" name="sort" aria-label="sort">
+    <option>newest</option>
+    <option>oldest</option>
+  </select>
+</div>
+
+<button type="button" class="banner"><%= icon("arrow-up") %> 3 new notes — click to show</button>
+
+<section class="grid" aria-label="notes">
+  <%= render "giga-messages/message_card",
+        kind: :thanks, to: "Matz",
+        text: "Thank you for making programmers happy. Ruby changed my life.",
+        from: nil, ago: "2m ago" %>
+  <%= render "giga-messages/message_card",
+        kind: :shoutout, to: "@ankane",
+        text: "Your gems saved me weeks of work. Absolute legend.",
+        from: "rails dev", ago: "20m ago" %>
+  <%= render "giga-messages/message_card",
+        kind: :encouragement, to: "whoever is stuck today",
+        text: "Everyone struggles at first. I failed my first Rails tutorial three times. Keep going, read the error messages slowly, ask for help and take breaks.",
+        from: "", ago: "1h ago" %>
+  <%= render "giga-messages/message_card",
+        kind: :advice, to: "beginners",
+        text: "Ruby errors are friendly. Read them top to bottom.",
+        from: "Giga", ago: "3h ago" %>
+</section>
+
+<%= render "giga-messages/pagination", page: 1, pages: 101 %>
+
+<a class="fab" href="#new-note" title="new note" aria-label="new note"><%= icon("plus") %></a>
+
+<form class="panel" id="new-note">
+  <h2 class="prompt-title"><span class="prompt">$</span> new note</h2>
+
+  <div class="field-row">
+    <label class="field">
+      <span class="field-label">&gt; from (optional)</span>
+      <input type="text" name="from" placeholder="anonymous" maxlength="40">
+    </label>
+    <label class="field">
+      <span class="field-label">&gt; to</span>
+      <input type="text" name="to" value="Matz" maxlength="60">
+    </label>
+  </div>
+
+  <fieldset class="field field-chips">
+    <legend class="field-label">&gt; type</legend>
+    <div class="chips">
+      <%= render "giga-messages/type_chip", kind: :thanks, label: "thanks", checked: true %>
+      <%= render "giga-messages/type_chip", kind: :shoutout, label: "shoutout" %>
+      <%= render "giga-messages/type_chip", kind: :encouragement, label: "encouragement" %>
+      <%= render "giga-messages/type_chip", kind: :advice, label: "advice" %>
+      <%= render "giga-messages/type_chip", kind: :to_matz, label: "to matz" %>
+    </div>
+  </fieldset>
+
+  <label class="field">
+    <span class="field-label">&gt; message</span>
+    <textarea name="text" rows="2" maxlength="500">Thank you for making programmers happy.</textarea>
+  </label>
+
+  <div class="form-actions">
+    <span class="kind-check"><%= icon("check") %> looks kind</span>
+    <span class="counter">39/500</span>
+    <button type="submit" class="btn">send</button>
+  </div>
+</form>

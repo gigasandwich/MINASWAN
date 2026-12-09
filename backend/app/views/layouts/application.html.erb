@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Backend" %></title>
+    <title><%= content_for(:title) || "MINASWAN" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Backend">
@@ -19,11 +19,29 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css" crossorigin="anonymous">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-gem"><%= icon("gem") %></span>
+          <h1 class="brand-name">MINASWAN</h1>
+          <p class="tagline">Matz is nice, so we are nice.</p>
+        </div>
+        <span class="note-count"><%= icon("circle") %> 1,204 notes</span>
+      </header>
+
+      <main>
+        <%= yield %>
+      </main>
+
+      <footer class="site-footer">
+        made with <%= icon("heart") %> and Ruby · MINASWAN
+      </footer>
+    </div>
   </body>
 </html>
