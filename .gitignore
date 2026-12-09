@@ -1,2 +1,4 @@
 .learn/
 .claude
+.env*
+!.env.template
