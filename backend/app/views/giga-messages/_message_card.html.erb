@@ -1,11 +1,11 @@
 <article class="card">
-  <h3 class="card-to"><%= kind_icon(message.kind) %> to: <%= message.to %></h3>
+  <h3 class="card-to"><%= kind_icon(message.kind) %> <span class="truncate">to: <%= message.to %></span></h3>
   <p class="card-text"><%= message.text %></p>
   <% if message.text.to_s.length > 120 %>
     <button type="button" class="link">[ read more ]</button>
   <% end %>
   <footer class="card-meta">
-    <span><%= message.from %></span>
-    <span><%= message.ago_label %></span>
+    <span class="truncate"><%= message.from %></span>
+    <span class="card-ago"><%= message.ago_label %></span>
   </footer>
 </article>
