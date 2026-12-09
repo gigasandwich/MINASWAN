@@ -1,0 +1,23 @@
+# Every environment reads the same variable, so nobody edits this file:
+# set MONGODB_URI (see .env.template at the repo root).
+#   local:      defined in .env, built from MONGO_USER / MONGO_PASSWORD
+#   production: set on the host, e.g. an Atlas mongodb+srv:// string
+development:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI") %>
+
+test:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI") %>
+      options:
+        database: minaswan_test   # never touch development data
+        read:
+          mode: :primary
+        max_pool_size: 1
+
+production:
+  clients:
+    default:
+      uri: <%= ENV.fetch("MONGODB_URI") %>
