@@ -15,7 +15,7 @@
   </select>
 </div>
 
-<button type="button" class="banner"><%= icon("arrow-up") %> 3 new notes — click to show</button>
+<%# <button type="button" class="banner"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> 3 new notes — click to show</button> %>
 
 <%= turbo_frame_tag "notes", src: messages_path(page: params[:page]) do %>
   <%= render "giga-messages/skeleton", initial: true %>
