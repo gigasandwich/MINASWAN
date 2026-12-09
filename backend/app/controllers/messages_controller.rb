@@ -25,6 +25,10 @@ class MessagesController < ApplicationController
     else
       render "giga-messages/index", status: :unprocessable_entity
     end
+  rescue Message::TooLong => e
+    @message = Message.new(kind: "thanks", to: "Matz")
+    @error = e.message
+    render "giga-messages/index", status: :unprocessable_entity
   end
 
   private

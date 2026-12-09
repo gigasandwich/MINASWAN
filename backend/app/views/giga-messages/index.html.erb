@@ -23,17 +23,17 @@
 
 <a class="fab" href="#new-note" title="new note" aria-label="new note"><%= icon("plus") %></a>
 
-<%= form_with model: @message, url: messages_path, class: "panel", id: "new-note" do |f| %>
+<%= form_with model: @message, url: messages_path, class: "panel", id: "new-note", data: { controller: "counter" } do |f| %>
   <h2 class="prompt-title"><span class="prompt">$</span> new note</h2>
 
   <div class="field-row">
     <label class="field">
       <span class="field-label">&gt; from (optional)</span>
-      <%= f.text_field :from, placeholder: "anonymous", maxlength: 30 %>
+      <%= f.text_field :from, placeholder: "anonymous", maxlength: Message::LIMITS[:from] %>
     </label>
     <label class="field">
       <span class="field-label">&gt; to</span>
-      <%= f.text_field :to, maxlength: 40 %>
+      <%= f.text_field :to, maxlength: Message::LIMITS[:to] %>
     </label>
   </div>
 
@@ -50,12 +50,17 @@
 
   <label class="field">
     <span class="field-label">&gt; message</span>
-    <%= f.text_area :text, rows: 3, maxlength: 500, required: true %>
+    <%= f.text_area :text, rows: 3, maxlength: Message::LIMITS[:text], required: true,
+                  data: { counter_target: "input", action: "input->counter#update" } %>
   </label>
+
+  <% if @error %>
+    <p class="form-error" role="alert"><%= @error %></p>
+  <% end %>
 
   <div class="form-actions">
     <span class="kind-check"><%= icon("check") %> looks kind</span>
-    <span class="counter">0/500</span>
+    <span class="counter" data-counter-target="output">0/<%= Message::LIMITS[:text] %></span>
     <%= f.button "send", class: "btn" %>
   </div>
 <% end %>
