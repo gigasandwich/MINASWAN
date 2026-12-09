@@ -9,6 +9,6 @@ module MessagesHelper
   }.freeze
 
   def kind_icon(kind)
-    icon(KIND_ICONS.fetch(kind.to_sym, "circle"))
+    icon(KIND_ICONS.fetch(kind.to_s.to_sym, "circle"))
   end
 end

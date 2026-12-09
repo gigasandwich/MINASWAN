@@ -298,6 +298,12 @@ select.pill { appearance: auto; background: var(--bg); }
   font-size: 14px;
 }
 
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* ---------- Pagination and footer ---------- */
 .pagination {
   display: flex;

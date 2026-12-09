@@ -18,24 +18,13 @@
 
 <button type="button" class="banner"><%= icon("arrow-up") %> 3 new notes — click to show</button>
 
-<section class="grid" aria-label="notes">
-  <%= render "giga-messages/message_card",
-        kind: :thanks, to: "Matz",
-        text: "Thank you for making programmers happy. Ruby changed my life.",
-        from: nil, ago: "2m ago" %>
-  <%= render "giga-messages/message_card",
-        kind: :shoutout, to: "@ankane",
-        text: "Your gems saved me weeks of work. Absolute legend.",
-        from: "rails dev", ago: "20m ago" %>
-  <%= render "giga-messages/message_card",
-        kind: :encouragement, to: "whoever is stuck today",
-        text: "Everyone struggles at first. I failed my first Rails tutorial three times. Keep going, read the error messages slowly, ask for help and take breaks.",
-        from: "", ago: "1h ago" %>
-  <%= render "giga-messages/message_card",
-        kind: :advice, to: "beginners",
-        text: "Ruby errors are friendly. Read them top to bottom.",
-        from: "Giga", ago: "3h ago" %>
-</section>
+<% if @messages.empty? %>
+  <p class="empty">no notes yet, be the first to say something nice.</p>
+<% else %>
+  <section class="grid" aria-label="notes">
+    <%= render partial: "giga-messages/message_card", collection: @messages, as: :message %>
+  </section>
+<% end %>
 
 <%= render "giga-messages/pagination", page: 1, pages: 101 %>
 

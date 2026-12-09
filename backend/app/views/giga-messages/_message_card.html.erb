@@ -1,13 +1,12 @@
-<%# locals: kind (symbol), to, text, ago, from (optional, blank means anonymous) %>
-<% sender = local_assigns[:from].presence || "anonymous" %>
+<% sender = message.from.presence || "anonymous" %>
 <article class="card">
-  <h3 class="card-to"><%= kind_icon(kind) %> to: <%= to %></h3>
-  <p class="card-text"><%= text %></p>
-  <% if text.length > 120 %>
+  <h3 class="card-to"><%= kind_icon(message.kind) %> to: <%= message.to %></h3>
+  <p class="card-text"><%= message.text %></p>
+  <% if message.text.to_s.length > 120 %>
     <button type="button" class="link">[ read more ]</button>
   <% end %>
   <footer class="card-meta">
     <span>~ <%= sender %></span>
-    <span><%= ago %></span>
+    <span><%= time_ago_in_words(message.created_at) %> ago</span>
   </footer>
 </article>
