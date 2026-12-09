@@ -1,4 +1,3 @@
-<%# locals: page (integer), pages (integer) %>
 <nav class="pagination" aria-label="pagination">
   <% if page > 1 %>
     <%= link_to messages_path(page: page - 1), class: "pill", data: { turbo_action: "advance" } do %>
@@ -8,10 +7,18 @@
     <span class="pill" aria-disabled="true"><%= icon("chevron-left") %> prev</span>
   <% end %>
 
-  <span class="page-info">page <%= page %> / <%= pages %></span>
+  <% page_window(page, pages).each do |item| %>
+    <% if item == :gap %>
+      <span class="page-gap" aria-hidden="true">…</span>
+    <% elsif item == page %>
+      <span class="pill is-active" aria-current="page"><%= item %></span>
+    <% else %>
+      <%= link_to item, messages_path(page: item), class: "pill", data: { turbo_action: "advance" } %>
+    <% end %>
+  <% end %>
 
   <% if page < pages %>
-    <%= link_to messages_path(page: page + 1), class: "pill is-active", data: { turbo_action: "advance" } do %>
+    <%= link_to messages_path(page: page + 1), class: "pill", data: { turbo_action: "advance" } do %>
       next <%= icon("chevron-right") %>
     <% end %>
   <% else %>
