@@ -1,4 +1,3 @@
-<% sender = message.from.presence || "anonymous" %>
 <article class="card">
   <h3 class="card-to"><%= kind_icon(message.kind) %> to: <%= message.to %></h3>
   <p class="card-text"><%= message.text %></p>
@@ -6,7 +5,7 @@
     <button type="button" class="link">[ read more ]</button>
   <% end %>
   <footer class="card-meta">
-    <span>~ <%= sender %></span>
-    <span><%= time_ago_in_words(message.created_at) %> ago</span>
+    <span><%= message.from %></span>
+    <span><%= message.ago_label %></span>
   </footer>
 </article>

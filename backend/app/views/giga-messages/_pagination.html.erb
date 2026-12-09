@@ -1,6 +1,20 @@
 <%# locals: page (integer), pages (integer) %>
 <nav class="pagination" aria-label="pagination">
-  <button type="button" class="pill"><%= icon("chevron-left") %> prev</button>
+  <% if page > 1 %>
+    <%= link_to messages_path(page: page - 1), class: "pill" do %>
+      <%= icon("chevron-left") %> prev
+    <% end %>
+  <% else %>
+    <span class="pill" aria-disabled="true"><%= icon("chevron-left") %> prev</span>
+  <% end %>
+
   <span class="page-info">page <%= page %> / <%= pages %></span>
-  <button type="button" class="pill is-active">next <%= icon("chevron-right") %></button>
+
+  <% if page < pages %>
+    <%= link_to messages_path(page: page + 1), class: "pill is-active" do %>
+      next <%= icon("chevron-right") %>
+    <% end %>
+  <% else %>
+    <span class="pill" aria-disabled="true">next <%= icon("chevron-right") %></span>
+  <% end %>
 </nav>
